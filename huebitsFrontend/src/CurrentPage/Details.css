@@ -1,0 +1,338 @@
+.details-container {
+    padding: 16px;
+    height: calc(100% - 80px);
+    overflow-y: auto;
+}
+
+/* Empty States */
+.empty-selection,
+.empty-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #9ca3af;
+}
+
+.empty-selection h3,
+.empty-data h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 10px;
+}
+
+.empty-selection p,
+.empty-data p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    max-width: 300px;
+    line-height: 1.5;
+}
+
+/* Loader and Error (same as UsersList) */
+.loader-container,
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    text-align: center;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #10b981;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+.error-container .error-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #f59e0b;
+}
+
+.error-container h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 10px;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.retry-button {
+    padding: 10px 24px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+/* Data Header */
+.data-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.data-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+}
+
+.last-updated {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.update-icon {
+    font-size: 1rem;
+}
+
+/* Sensors Grid */
+.sensors-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.sensor-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.sensor-card.primary {
+    border-left: 4px solid #10b981;
+}
+
+.sensor-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sensor-icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0fdf4;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.npk .sensor-icon {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    width: 50px;
+    height: 50px;
+}
+
+.nitrogen .sensor-icon {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.phosphorus .sensor-icon {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+.potassium .sensor-icon {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.sensor-info {
+    flex: 1;
+}
+
+.sensor-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.sensor-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+/* NPK Group */
+.sensor-group {
+    margin-top: 8px;
+}
+
+.group-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 12px;
+    padding-left: 8px;
+}
+
+.npk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.npk {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+    gap: 12px;
+}
+
+.npk .sensor-info {
+    text-align: center;
+}
+
+.npk .sensor-value {
+    font-size: 1.4rem;
+}
+
+/* Data Actions */
+.data-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.refresh-button {
+    padding: 12px 32px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.refresh-button:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.refresh-icon {
+    font-size: 1.2rem;
+    animation: spin 2s linear infinite;
+}
+
+/* Scrollbar */
+.details-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.details-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.details-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.details-container::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .npk-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .data-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .sensor-card {
+        padding: 16px;
+    }
+    
+    .sensor-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .sensor-value {
+        font-size: 1.6rem;
+    }
+    
+    .npk .sensor-value {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .details-container {
+        padding: 12px;
+    }
+    
+    .sensor-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .sensor-info {
+        text-align: center;
+    }
+}
