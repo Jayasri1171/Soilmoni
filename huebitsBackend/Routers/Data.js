@@ -1,0 +1,10 @@
+const {generateManualData,generateRandomHistoryData,generateRandomly} = require('../Controllers/Data.js');
+const {getTodaysData,getHistoryData} = require('../Controllers/Analytics.js');
+const express = require('express');
+const DataRouter = express.Router();
+DataRouter.post('/generate-manual-data', generateManualData);
+DataRouter.post('/generate-random-history-data', generateRandomHistoryData);
+DataRouter.post('/generate-random-data', generateRandomly);
+DataRouter.get('/todays-data/:userId', getTodaysData);
+DataRouter.get('/history-data/:userId/:startDate/:endDate', getHistoryData);
+module.exports = { DataRouter };
